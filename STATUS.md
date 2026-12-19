@@ -1,5 +1,36 @@
 # Estado del proyecto
 
+## Punto de retomada — Productiva manual en Windows (2026-12-19)
+
+**Separar instalación de repositorio.** La versión de uso diario de este corte es **Orquestador - Productiva manual**, iniciada desde su acceso directo de Windows y conectada a la base local original. No confundirla con el acceso clásico, las copias de prueba ni la vista de distribución de sólo lectura. Este checkpoint documenta el comportamiento instalado; no afirmar que `main` reproduce ese binario hasta cotejar su código y el punto de entrada. La fotografía F15/F16 de abajo queda como antecedente del repositorio, no como descripción de esta instalación.
+
+### Uso diario
+
+1. En **Proyectos**, seleccionar y abrir para consultar o continuar un borrador virgen y no reservado por la cola. Para una ejecución nueva a partir de una anterior, elegir **Usar como base**. **Conservar imagen inicial** viene marcada si existe la copia interna; se puede desmarcar o reemplazar después. El borrador copia referencias, prompts y configuración, pero no incorpora estados, intentos ni outputs del proyecto anterior. Si falta la copia interna, se avisa. No se debe buscar el archivo de origen si la copia interna está presente.
+2. Preparar los cuatro insumos: imagen inicial, referencias, configuración técnica y prompts. La selección desde las bibliotecas o la carga manual son alternativas. **Guardar borrador** persiste nombre y configuración juntos; cambiar el nombre en el editor renombra el mismo borrador, no lo duplica. Los nombres duplicados se rechazan.
+3. **Agregar a la cola** registra el borrador guardado como pendiente, sin iniciar nada. Para lanzar un lote, abrir **Cola**, revisar el orden y pulsar **Iniciar cola**. También se pueden agregar borradores durante una generación; entran al final. **Subir/Bajar** reordena pendientes sin afectar el activo. **Quitar pendiente** lo retira de la cola sin borrar el proyecto. Para cambiar un pendiente reservado, quitarlo, editar, guardar y agregar de nuevo. No agregar dos veces.
+4. **Cola** reúne activo, pendientes y completados, con avance por fragmentos confirmados (por ejemplo, 1/2). **Detener tras el actual** deja terminar el proyecto activo, incluido su ensamblado, y conserva los demás pendientes. **Generar ahora** es la vía directa para un borrador: no lo convierte en una entrada del lote ni debe correr en paralelo con otra generación. La histórica es de consulta y no se adopta automáticamente.
+
+### Interfaz y bibliotecas
+
+- La vista de proyectos da prioridad a las imágenes: tira inferior de ancho completo con desplazamiento horizontal por rueda, selector de fotogramas o de inicial y referencias, datos del video final cuando existe y botones separados para abrir el video o la imagen elegida. Seleccionar un proyecto permite previsualizar; abrirlo carga sus insumos en el editor, con protección de sólo lectura donde corresponda.
+- En **Referencias** se puede agregar, reemplazar, quitar o recortar una imagen individual sin afectar sus vecinas ni el archivo original; el recorte genera una copia. Retirar un conjunto de la biblioteca no elimina los archivos ni cambia las referencias ya aplicadas.
+- Las bibliotecas de prompts y presets técnicos permiten guardar desde un proyecto abierto sin modificarlo y eliminar entradas con confirmación, sin alterar proyectos existentes. La biblioteca de prompts guarda plantillas completas con todos sus bloques; no hay una biblioteca operativa de chunks sueltos para combinarlos en esta interfaz. No se priorizó el editor avanzado de chunks, los fragmentos intermedios ni la reactivación de la cola histórica.
+- La aplicación distingue cambios sin guardar, estados de cola y generación. Si está generando, el cierre lo informa en lugar de ignorarlo en silencio; si hay cambios, ofrece guardar, descartar o cancelar. Para cargar una versión nueva, esperar a que termine el activo y cerrar normalmente.
+
+### Recuperación del MP4 sin repetir generación
+
+- Caso reproducido en uso real: los chunks y el MP4 final existían, pero `ffprobe` se interrumpió al validar el archivo publicado con Windows `0xC000013A`. No se determinó qué originó la interrupción. La validación posterior y la decodificación completa confirmaron un MP4 íntegro; no había motivo para regenerar.
+- Productiva manual hace hasta dos reintentos acotados **sólo de validación del mismo MP4** ante ese código. Si coincide la evidencia de integridad, cierra el trabajo y continúa la cola ya iniciada, salvo parada solicitada. Si persiste el error, la evidencia no coincide o no se puede verificar el archivo, conserva el resultado y deja el trabajo en **Revisar**. No reenvía chunks ni reensambla como parte de este reintento.
+- Para un caso compatible que ya quedó en **Revisar**: **Cola → seleccionar el trabajo → Validar MP4 existente**. Verifica el archivo y registra el nuevo intento sin borrar el fallo anterior ni arrancar pendientes. No editar estados a mano ni forzar reintentos sobre un resultado incierto.
+
+### Evidencia y cómo continuar
+
+- El 19/12 el operador confirmó en uso real que **la cola y la recuperación del MP4 funcionaron**. La validación técnica del archivo existente también fue satisfactoria. Separar esta confirmación de las pruebas aisladas de interfaz y receptor simulado usadas para altas durante el activo, reordenamiento, parada, reanudación, persistencia y fallos reproducidos. No se afirma una corrida de toda la suite ni se declara un nuevo release.
+- Próximo cambio: confirmar el acceso productivo y el delta contra la rama que se use; probar con proyectos sintéticos fuera de la base de uso y preservar el historial, el MP4 final y los pendientes. No reactivar la cola histórica ni reiniciar ComfyUI con un trabajo activo. No publicar bases, prompts de usuario, imágenes, videos, rutas personales, configuraciones locales ni logs.
+
+## Antecedente del repositorio — corte F15/F16 (2026-10-23)
+
 **Última actualización:** 2026-10-23
 **Implementación F14.2:** `8b7258304eca384d20d4721f35639268a6036e01`; diagnóstico documental posterior `5a17e450982a67360bf08f4740528c0f90500eb9`; cierre humano aprobado el 2026-09-29.
 **Baseline validado F14.4:** `ea2d50deeb59f185fddeee142e4feb39e6f2b258`.
