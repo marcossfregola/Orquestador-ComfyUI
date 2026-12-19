@@ -1,0 +1,15 @@
+# Port de Productiva manual — candidato, no integrado
+
+La instalación operativa del 19/12/2026 y sus pasos están documentados en [STATUS.md](https://github.com/marcossfregola/Orquestador-ComfyUI/blob/main/STATUS.md#punto-de-retomada--productiva-manual-en-windows-2026-12-19). Esta rama **no ejecuta la interfaz Productiva instalada** ni cambia el arranque clásico. Contiene sólo componentes reutilizables de cola viva, validación del MP4 publicado, recuperación y pruebas. No conectarlos a una instalación real sin completar la integración.
+
+## Evidencia
+
+En una exportación limpia del baseline público `4c7ba267c0b6f2d612f0b249fe327c805223fc34` se probaron estos cuatro archivos: 14 pruebas exitosas, 12 de ensamblado final y 2 nuevas (FIFO/lote y matriz de validación/recuperación). El backend de generación no se ejecutó; la suite de ensamblado incluyó FFmpeg/FFprobe reales con clips sintéticos. Comando: `python -m pytest -q tests/test_f14_3_final_assembly.py tests/test_manual_queue_mp4.py` con el paquete `orquestador` importable. Si se usa unittest, configurar también `tests` en el path de imports para las utilidades de fixture. No se corrió la suite global.
+
+## Diferencias a resolver antes de integrar
+
+- El baseline público usa SQLite v10. La instalación Productiva usa SQLite v12 y biblioteca gestionada v4. El lanzador de Windows está fuera del checkout, sobre el motor local de F16; tiene rutas de entorno, dos dependencias de código local aún sin commit y accesos de UI a persistencia que requieren separación según [RULES.md](RULES.md). No copiar ese checkout entero a la rama pública.
+- Dependencias directas a cotejar (bajo `src/orquestador/`): `application/reference_sets.py`, `persistence/managed_library.py` y `persistence/reference_sets.py` no están en el baseline; hay cambios en `application/preparation_library.py`, `application/prepare_gui.py`, `domain/config.py`, `persistence/sqlite.py`, `ui/app.py` y `ui/main_window.py`. Los imports compartidos arrastran catálogos, secuencias, miniaturas y código de schema 5; no asumir que todos sean requisitos de Productiva.
+- Aislar la composición Productiva y la biblioteca v4 de los paneles clásicos y los experimentos F16.4/schema 5. Exponer lectura y operaciones de cola y archivos vía casos de uso y adaptadores, no desde widgets a SQLite o a subprocesos. Mantener un solo despachador y no adoptar la cola histórica.
+- Preparar un arranque genérico con parámetros explícitos para base, biblioteca, cola, backend, salidas y ejecutables multimedia. No migrar bases ni activar despachos por abrir la aplicación. Probar en volumen temporal con una base v12/biblioteca v4 sintéticas, medios generados para la prueba y backend simulado. Incluir arranque, CRUD, recuperación, reapertura, parada y pruebas de no duplicación. Sólo después validar una prueba real controlada.
+- No publicar bases, medios, prompts del usuario, rutas personales, salidas, logs, configuraciones locales ni backups. Ninguno es necesario para continuar el port.
