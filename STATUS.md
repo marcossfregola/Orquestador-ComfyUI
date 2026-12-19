@@ -4,6 +4,8 @@
 
 **Separar instalación de repositorio.** La versión de uso diario de este corte es **Orquestador - Productiva manual**, iniciada desde su acceso directo de Windows y conectada a la base local original. No confundirla con el acceso clásico, las copias de prueba ni la vista de distribución de sólo lectura. Este checkpoint documenta el comportamiento instalado; no afirmar que `main` reproduce ese binario hasta cotejar su código y el punto de entrada. La fotografía F15/F16 de abajo queda como antecedente del repositorio, no como descripción de esta instalación.
 
+**Código en revisión:** [rama candidata y plan de integración](https://github.com/marcossfregola/Orquestador-ComfyUI/blob/b5d1a6e69b5d8a994060c1b4f0331bfa8e867751/PRODUCTIVA_PORT.md). Se publicaron tres módulos genéricos (cola viva, validación y recuperación) y sus pruebas, no el lanzador de escritorio. El repo base usa SQLite v10; Productiva usa v12 y biblioteca gestionada v4. El enlace conserva las dependencias y los pasos para portar el resto sin mezclarlo con la instalación ni con datos reales.
+
 ### Uso diario
 
 1. En **Proyectos**, seleccionar y abrir para consultar o continuar un borrador virgen y no reservado por la cola. Para una ejecución nueva a partir de una anterior, elegir **Usar como base**. **Conservar imagen inicial** viene marcada si existe la copia interna; se puede desmarcar o reemplazar después. El borrador copia referencias, prompts y configuración, pero no incorpora estados, intentos ni outputs del proyecto anterior. Si falta la copia interna, se avisa. No se debe buscar el archivo de origen si la copia interna está presente.
