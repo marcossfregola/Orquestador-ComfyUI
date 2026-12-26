@@ -1,5 +1,9 @@
 # Estado del proyecto
 
+## Continuidad y reversión — punto de recuperación 26/12/2026
+
+La rama de continuidad de Productiva es `review/productiva-mantenimiento-20261225`. El [procedimiento de continuidad y respaldo verificado](https://github.com/marcossfregola/Orquestador-ComfyUI/blob/ad967702caa2ab00acb292806bc804a2cab8a638/PRODUCTIVA_CONTINUIDAD.md) fija el punto estable de la instalación actual: copia local del código y motor (84 archivos cotejados), huellas y separación entre código y datos operativos. Los cambios nuevos se trabajan y validan fuera de la instalación de uso diario; mantener esta misma rama para el historial. El repositorio público todavía no es un instalador reproducible completo.
+
 ## Punto de retomada — Productiva manual, mantenimiento (2026-12-25)
 
 La instalación de uso diario incorpora limpieza de ambas colas, eliminación confirmada de proyectos con estados residuales y opción de retirar medios, biblioteca de videos organizable, renombrado asociado, recortes y limpieza verificada de fragmentos, primera imagen en el reproductor, velocidades, pantalla completa integrada y columnas de duración, tamaño y resolución.
