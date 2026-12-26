@@ -1,5 +1,11 @@
 # Estado del proyecto
 
+## Punto de retomada — Productiva manual, mantenimiento (2026-12-25)
+
+La instalación de uso diario incorpora limpieza de ambas colas, eliminación confirmada de proyectos con estados residuales y opción de retirar medios, biblioteca de videos organizable, renombrado asociado, recortes y limpieza verificada de fragmentos, primera imagen en el reproductor, velocidades, pantalla completa integrada y columnas de duración, tamaño y resolución.
+
+**Código y evidencia:** [checkpoint del 25/12 y módulos versionados](https://github.com/marcossfregola/Orquestador-ComfyUI/blob/75ba1bbf157f1a34bbe3389241f8a275ff404726/PRODUCTIVA_MANTENIMIENTO_20261225.md). Los dos módulos genéricos coinciden con los locales y pasaron control de sintaxis. Son un candidato de integración, no un release reproducible ni una migración a producción. El lanzador y las dependencias locales v12 aún requieren consolidación según el plan anterior. No se publicó información de usuario ni se modificó la instalación.
+
 ## Punto de retomada — Productiva manual en Windows (2026-12-19)
 
 **Separar instalación de repositorio.** La versión de uso diario de este corte es **Orquestador - Productiva manual**, iniciada desde su acceso directo de Windows y conectada a la base local original. No confundirla con el acceso clásico, las copias de prueba ni la vista de distribución de sólo lectura. Este checkpoint documenta el comportamiento instalado; no afirmar que `main` reproduce ese binario hasta cotejar su código y el punto de entrada. La fotografía F15/F16 de abajo queda como antecedente del repositorio, no como descripción de esta instalación.
